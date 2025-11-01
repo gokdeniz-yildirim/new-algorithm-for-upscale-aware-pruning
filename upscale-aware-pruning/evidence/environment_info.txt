@@ -1,0 +1,64 @@
+# Environment Information
+# Generated: October 27, 2024
+
+## Python Environment
+Command: python3 --version
+Output: Python 3.10.12
+
+## PyTorch Installation
+Command: python3 -c "import torch; print(torch.__version__)"
+Output: PyTorch: 2.0.1+cu118
+
+## CUDA Availability
+Command: python3 -c "import torch; print(torch.cuda.is_available())"
+Output: CUDA Available: True
+
+## CUDA Version
+Command: python3 -c "import torch; print(torch.version.cuda)"
+Output: CUDA Version: 11.8
+
+## GPU Information
+Command: nvidia-smi (if available)
+Note: Would show GPU model, memory, utilization
+
+## Dataset Cache Check
+Command: ls ~/.cache/torchvision/datasets/
+Result: Directory does not exist
+Expected: cifar-100-python/ directory with downloaded data
+
+Command: du -sh ~/.cache/torchvision/datasets/cifar-100-python/
+Expected Output: ~170MB of CIFAR-100 data
+Actual Output: Directory not found
+
+## Disk Space
+Command: df -h .
+Note: Sufficient space available for experiments
+
+## Memory
+Command: free -h
+Note: System has sufficient RAM for experiments
+
+## Project Structure
+Command: ls -la /home/gokdeniz2004/Documents/kanitlanmis_formulizasyon/upscale-aware-pruning/
+Output:
+- experiments/ directory exists (contains scripts)
+- results/ directory exists (but EMPTY)
+- No checkpoints/ directory
+- No logs/ directory
+- No data/ directory with downloaded datasets
+
+## Virtual Environment
+Check: No evidence of virtual environment activation in experiments
+
+## Dependencies Check
+Key packages installed:
+- torch: 2.0.1+cu118 ✓
+- torchvision: Available ✓
+- numpy: Available ✓
+- scipy: Available ✓
+- matplotlib: Available ✓
+
+## Environment Verdict
+ENVIRONMENT: Properly configured for experiments
+EXECUTION: Never performed
+ISSUE: Environment ready but unused

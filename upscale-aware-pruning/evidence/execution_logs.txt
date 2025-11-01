@@ -1,0 +1,53 @@
+# Execution Logs Evidence
+# Generated: October 27, 2024
+# Status: NO LOGS FOUND
+
+## Log File Search
+Command: find . -name "*.log" -type f
+Result: No output (no log files exist)
+
+## Training Output Search
+Command: grep -r "Epoch" experiments/
+Result: Only found in comments, no actual training output
+
+Command: grep -r "Accuracy" experiments/
+Result: Only found in variable names and comments, no actual accuracy logs
+
+## Expected vs Found
+
+### Expected Training Logs:
+```
+Epoch [1/100], Loss: 2.3456, Accuracy: 45.23%
+Epoch [2/100], Loss: 1.9876, Accuracy: 52.14%
+...
+Training completed in 14.5 hours
+```
+
+### Found:
+NOTHING - No training was ever executed
+
+## Checkpoint Search
+Command: find . -name "*.pth" -o -name "*.pt" -type f
+Result: No checkpoint files found
+
+### Expected Checkpoints:
+- baseline_resnet18_epoch_100.pth (~44MB)
+- upscale_aware_resnet18_final.pth (~44MB)
+- ablation_no_proxy.pth (~44MB)
+
+### Found:
+NOTHING - No models were ever saved
+
+## Results Directory
+Command: ls -la results/
+Output:
+```
+total 8
+drwxrwxr-x  2 gokdeniz2004 gokdeniz2004 4096 Eki 26 01:02 .
+drwxrwxr-x 17 gokdeniz2004 gokdeniz2004 4096 Eki 26 04:03 ..
+```
+
+Status: EMPTY DIRECTORY - No result files generated
+
+## Conclusion
+NO EXECUTION EVIDENCE EXISTS

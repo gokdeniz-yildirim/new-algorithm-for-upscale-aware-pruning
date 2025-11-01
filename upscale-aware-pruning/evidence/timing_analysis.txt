@@ -1,0 +1,107 @@
+# Timing Analysis: Expected vs Actual
+# Generated: October 27, 2024
+
+## Expected Timing for Real Experiments
+
+### Dataset Download
+- CIFAR-100: ~170MB
+- Expected time: 5-10 minutes
+- Actual: 0 seconds (never downloaded)
+
+### Single Model Training (ResNet18 on CIFAR-100)
+
+#### Our Method (UPSCALE-Aware)
+- Training epochs: 100 (should be)
+- Current setting: 5 epochs only
+- Time per epoch: ~2-3 minutes on GPU
+- Expected total: 200-300 minutes (3-5 hours)
+- Fine-tuning: 20 epochs × 2-3 min = 40-60 minutes
+- Total per run: ~4-6 hours
+- Actual: 0 seconds (never run)
+
+#### Baseline Methods (LAMP, FPGM, HRank)
+- Not implemented (uses random pruning)
+- Expected implementation + training: 4-6 hours each
+- 3 baselines × 4-6 hours = 12-18 hours
+- Actual: Would run in seconds (fake implementation)
+
+### Statistical Runs
+- Required runs: 10 for significance
+- Current setting: 2 runs only (baseline_comparison.py:219)
+- Expected: 10 runs × 4-6 hours = 40-60 hours
+- Actual: 0 seconds (never run)
+
+### Complete Experimental Suite
+
+#### Baseline Comparison
+- 3 methods × 3 pruning ratios × 10 runs = 90 experiments
+- Time: 90 × 1 hour (reduced training) = 90 hours
+- Actual code: 2 runs × 10 batches only = few minutes if run
+
+#### Ablation Study
+- 4 configurations × 10 runs = 40 experiments
+- Time: 40 × 1 hour = 40 hours
+- Actual code: 3 runs × 5 epochs only = ~30 minutes if run
+
+#### Scaling Analysis
+- 5 pruning ratios × 3 models × 5 runs = 75 experiments
+- Time: 75 × 1 hour = 75 hours
+- Actual: Never executed
+
+#### MRAP Verification
+- Multiple trials and correlations
+- Time: ~20 hours
+- Actual: Never executed
+
+### Total Time Estimate
+
+| Component | Expected | Actual Setting | Evidence |
+|-----------|----------|----------------|----------|
+| Data Download | 10 min | - | No cache found |
+| Training Setup | 1 hour | - | No setup done |
+| Baseline Experiments | 90 hours | ~1 hour (if run) | Never run |
+| Ablation Study | 40 hours | ~30 min (if run) | Never run |
+| Scaling Analysis | 75 hours | ~2 hours (if run) | Never run |
+| MRAP Verification | 20 hours | ~1 hour (if run) | Never run |
+| Visualization | 1 hour | - | No data to plot |
+| **TOTAL** | **~227 hours** | **0 seconds** | **Nothing executed** |
+| **In Days** | **9-10 days** | **0 days** | **Complete failure** |
+
+## Code Analysis: Shortcuts Found
+
+### baseline_comparison.py
+Line 148: `if i > 10: break`
+- Processes only 10 batches instead of full epoch
+- 10 batches × 128 batch_size = 1,280 images
+- CIFAR-100 training set = 50,000 images
+- Coverage: 2.56% of data only!
+
+Line 219: `for run in range(min(NUM_RUNS, 2))`
+- Limits to 2 runs instead of proper statistical sampling
+- Invalid for t-test and p-value calculation
+
+### ablation_study.py
+Line 59: `'num_epochs': 5`
+- Only 5 epochs instead of 100+
+- Insufficient for convergence
+
+Line 140: `for run in range(min(NUM_RUNS, 3))`
+- Only 3 runs for statistics
+
+### scaling_analysis.py
+Similar reductions throughout
+
+## Timing Verdict
+
+**IMPOSSIBLE TIMELINE**:
+- Claimed: Results ready in few hours
+- Required: 9-10 days of GPU time
+- Actual: 0 seconds (never executed)
+
+**SMOKING GUN**:
+If experiments had run with current settings:
+- Would take ~5 hours total (with all shortcuts)
+- Would produce invalid results (insufficient training)
+- Would fail statistical tests (too few runs)
+
+But even this wasn't done - ZERO execution occurred.

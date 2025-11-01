@@ -1,0 +1,185 @@
+{
+  "timestamp": "2025-10-26T03:42:31.780705",
+  "framework": "UPSCALE-Aware Pruning",
+  "critical_threshold": 0.7,
+  "models": {
+    "ResNet18": {
+      "n_channels": 64,
+      "n_consumers": 50,
+      "tests": {
+        "temperature_analysis": {
+          "0.1": {
+            "pearson": 0.8099991698632016,
+            "spearman": 0.8004005538611777,
+            "p_value": 5.8718045496053366e-08,
+            "rmse": 331.4268606921574,
+            "n_valid": 30
+          },
+          "0.5": {
+            "pearson": 0.8658354210919356,
+            "spearman": 0.8602609820025789,
+            "p_value": 6.478741321086617e-10,
+            "rmse": 339.78232543783395,
+            "n_valid": 30
+          },
+          "1.0": {
+            "pearson": 0.8479855995914112,
+            "spearman": 0.8832241354650836,
+            "p_value": 3.3171730455504716e-09,
+            "rmse": 345.9332409789722,
+            "n_valid": 30
+          },
+          "5.0": {
+            "pearson": 0.8905036364570924,
+            "spearman": 0.8889384366123528,
+            "p_value": 4.41391466675171e-11,
+            "rmse": 233.427006543052,
+            "n_valid": 30
+          },
+          "10.0": {
+            "pearson": 0.8859089307330502,
+            "spearman": 0.7988871576425093,
+            "p_value": 7.62114578486687e-11,
+            "rmse": 56.7434720017887,
+            "n_valid": 30
+          }
+        },
+        "pruning_ratio_analysis": {
+          "0.3": {
+            "pearson": 0.3574991220010974,
+            "spearman": 0.4872768457676416,
+            "p_value": 0.12174286415566635
+          },
+          "0.5": {
+            "pearson": 0.29848280543336303,
+            "spearman": 0.4145929398978847,
+            "p_value": 0.20114913473425927
+          },
+          "0.7": {
+            "pearson": 0.5444535816400478,
+            "spearman": 0.5137898772400159,
+            "p_value": 0.01306402035491354
+          }
+        },
+        "gamma_distribution_analysis": {
+          "uniform": {
+            "pearson": 0.7178998523121652,
+            "spearman": 0.7485810841882861,
+            "p_value": 7.967060261854946e-06
+          },
+          "bimodal": {
+            "pearson": 0.7918060460373083,
+            "spearman": 0.6900390606552741,
+            "p_value": 1.8717345356366668e-07
+          },
+          "extreme": {
+            "pearson": 0.8586762891667014,
+            "spearman": 0.8900023149297045,
+            "p_value": 1.2808415610295026e-09
+          }
+        }
+      },
+      "best_temperature": 5.0,
+      "best_correlation": 0.8905036364570924,
+      "summary": {
+        "min_correlation": 0.29848280543336303,
+        "max_correlation": 0.8905036364570924,
+        "mean_correlation": 0.7153682231206704,
+        "pass_rate": 0.7272727272727273
+      }
+    },
+    "MobileNetV2": {
+      "n_channels": 32,
+      "n_consumers": 50,
+      "tests": {
+        "temperature_analysis": {
+          "0.1": {
+            "pearson": 0.8806676559621226,
+            "spearman": 0.8816439206028294,
+            "p_value": 1.382153113219998e-10,
+            "rmse": 159.63855275707195,
+            "n_valid": 30
+          },
+          "0.5": {
+            "pearson": 0.8296378639973718,
+            "spearman": 0.8239744482022475,
+            "p_value": 1.4507418160084227e-08,
+            "rmse": 166.26387693382378,
+            "n_valid": 30
+          },
+          "1.0": {
+            "pearson": 0.9198396072966704,
+            "spearman": 0.9307963143828138,
+            "p_value": 6.750283470989754e-13,
+            "rmse": 163.04050839558627,
+            "n_valid": 30
+          },
+          "5.0": {
+            "pearson": 0.8387414144777635,
+            "spearman": 0.8036982559888287,
+            "p_value": 7.1375752436425556e-09,
+            "rmse": 260.80279044389187,
+            "n_valid": 30
+          },
+          "10.0": {
+            "pearson": 0.8880055628231732,
+            "spearman": 0.8389535968164377,
+            "p_value": 5.957446797060516e-11,
+            "rmse": 467.3731980849388,
+            "n_valid": 30
+          }
+        },
+        "pruning_ratio_analysis": {
+          "0.3": {
+            "pearson": NaN,
+            "spearman": NaN,
+            "p_value": NaN
+          },
+          "0.5": {
+            "pearson": NaN,
+            "spearman": NaN,
+            "p_value": NaN
+          },
+          "0.7": {
+            "pearson": NaN,
+            "spearman": NaN,
+            "p_value": NaN
+          }
+        },
+        "gamma_distribution_analysis": {
+          "uniform": {
+            "pearson": 0.8639607115593173,
+            "spearman": 0.8327900340075662,
+            "p_value": 7.773395643033271e-10
+          },
+          "bimodal": {
+            "pearson": 0.9705419703188873,
+            "spearman": 0.9664103128976822,
+            "p_value": 7.57937481592197e-19
+          },
+          "extreme": {
+            "pearson": 0.9999999547764465,
+            "spearman": 0.9921549581233025,
+            "p_value": 3.6644569469778094e-100
+          }
+        }
+      },
+      "best_temperature": 1.0,
+      "best_correlation": 0.9198396072966704,
+      "summary": {
+        "min_correlation": 0.8296378639973718,
+        "max_correlation": 0.9999999547764465,
+        "mean_correlation": NaN,
+        "pass_rate": 0.7272727272727273
+      }
+    }
+  },
+  "summary": {
+    "total_tests": 22,
+    "passed_tests": 16,
+    "pass_rate": 0.7272727272727273,
+    "all_pass": false
+  },
+  "decision": "REFINE",
+  "recommendation": "Proxy loss does not sufficiently approximate UPSCALE MRAP. Need to refine formulation."
+}
