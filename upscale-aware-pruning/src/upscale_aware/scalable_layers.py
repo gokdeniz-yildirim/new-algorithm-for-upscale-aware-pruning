@@ -106,7 +106,17 @@ class ScalableConv2d(nn.Conv2d):
             # Training mode: Apply gamma scaling
             # Gamma learns channel importance
             # Weights compensate for gamma values
-            gamma = torch.sigmoid(self.gamma_raw).view(1, -1, 1, 1)
+            gamma = torch.sigmoid(self.gamma_raw)
+
+            # ═══════════════════════════════════════════════════════════════
+            # CRITICAL FIX (1/3): Constrain gamma to a healthy range [0.1, 1.0]
+            # This prevents gamma from becoming near-zero, which causes the
+            # weight explosion problem (w_effective = w / gamma → ∞ as gamma → 0)
+            # ═══════════════════════════════════════════════════════════════
+            gamma = torch.clamp(gamma, min=0.1, max=1.0)
+            # ═══════════════════════════════════════════════════════════════
+
+            gamma = gamma.view(1, -1, 1, 1)
             scaled_output = output * gamma
             return scaled_output
         else:
@@ -175,7 +185,17 @@ class ScalableBatchNorm2d(nn.BatchNorm2d):
         # ═══════════════════════════════════════════════════════════════════
         if self.use_gamma_scaling:
             # Training mode: Apply gamma scaling
-            gamma = torch.sigmoid(self.gamma_raw).view(1, -1, 1, 1)
+            gamma = torch.sigmoid(self.gamma_raw)
+
+            # ═══════════════════════════════════════════════════════════════
+            # CRITICAL FIX (2/3): Constrain gamma to a healthy range [0.1, 1.0]
+            # This prevents gamma from becoming near-zero, which causes the
+            # weight explosion problem (w_effective = w / gamma → ∞ as gamma → 0)
+            # ═══════════════════════════════════════════════════════════════
+            gamma = torch.clamp(gamma, min=0.1, max=1.0)
+            # ═══════════════════════════════════════════════════════════════
+
+            gamma = gamma.view(1, -1, 1, 1)
             scaled_output = output * gamma
             return scaled_output
         else:
@@ -237,6 +257,15 @@ class ScalableLinear(nn.Linear):
         if self.use_gamma_scaling:
             # Training mode: Apply gamma scaling
             gamma = torch.sigmoid(self.gamma_raw)
+
+            # ═══════════════════════════════════════════════════════════════
+            # CRITICAL FIX (3/3): Constrain gamma to a healthy range [0.1, 1.0]
+            # This prevents gamma from becoming near-zero, which causes the
+            # weight explosion problem (w_effective = w / gamma → ∞ as gamma → 0)
+            # ═══════════════════════════════════════════════════════════════
+            gamma = torch.clamp(gamma, min=0.1, max=1.0)
+            # ═══════════════════════════════════════════════════════════════
+
             scaled_output = output * gamma
             return scaled_output
         else:

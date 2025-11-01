@@ -241,14 +241,14 @@ def get_cifar100_loaders():
     train_dataset = torchvision.datasets.CIFAR100(
         root=str(Paths.CIFAR100_ROOT),
         train=True,
-        download=False,  # Should already be downloaded
+        download=True,  # Re-download if corrupted
         transform=transform_train
     )
 
     test_dataset = torchvision.datasets.CIFAR100(
         root=str(Paths.CIFAR100_ROOT),
         train=False,
-        download=False,
+        download=True,
         transform=transform_test
     )
 

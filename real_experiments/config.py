@@ -147,15 +147,19 @@ class UPSCALEAwareConfig:
 
     # Loss weights
     # Note: Proxy loss is now normalized by number of nodes (see proxy_loss.py)
-    # Lambda values represent the relative contribution to total loss:
-    # - LAMBDA_PROXY = 0.1 means proxy loss contributes ~10% to total loss
-    # - LAMBDA_SALIENCY = 0.05 means saliency loss contributes ~5% to total loss
-    # These values are now interpretable and robust across different architectures!
-    LAMBDA_PROXY = 0.1      # Proxy loss weight (10% contribution)
+    # Lambda values represent the relative contribution to total loss
+    #
+    # ═══════════════════════════════════════════════════════════════════
+    # RECOMMENDED FIX: Reduce lambda pressure to prevent gamma divergence.
+    # Lower lambda values reduce the strength of regularization losses that
+    # may be encouraging gamma to drift to extreme values.
+    # ═══════════════════════════════════════════════════════════════════
+    LAMBDA_PROXY = 0.05     # Was 0.1 (proxy loss contributes ~5% to total loss)
+    LAMBDA_SALIENCY = 0.025 # Was 0.05 (saliency loss contributes ~2.5% to total loss)
+    # ═══════════════════════════════════════════════════════════════════
     TEMPERATURE = 1.0
 
     # Saliency
-    LAMBDA_SALIENCY = 0.05  # Saliency loss weight (5% contribution)
     SALIENCY_WEIGHTS = [0.4, 0.3, 0.3]  # [task, structure, degree]
 
     # Training
