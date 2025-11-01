@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "experiments/real_model_correlation_test.py", line 31, in <module>
+    from upscale_aware.scalable_layers import replace_layers_with_scalable
+ModuleNotFoundError: No module named 'upscale_aware'

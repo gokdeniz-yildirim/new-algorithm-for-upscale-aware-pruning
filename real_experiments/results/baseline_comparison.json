@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "experiment": "baseline_comparison",
+    "timestamp": "2025-10-31T23:34:56.103566",
+    "baseline_accuracy": 74.59,
+    "num_runs": 5,
+    "pruning_ratios": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "device": "cuda",
+    "quick_test": false
+  },
+  "methods": {
+    "upscale_aware": {
+      "name": "UPSCALE-Aware",
+      "ratios": {
+        "0.3": {
+          "runs": []
+        },
+        "0.5": {
+          "runs": []
+        },
+        "0.7": {
+          "runs": []
+        }
+      }
+    },
+    "lamp": {
+      "name": "LAMP",
+      "ratios": {
+        "0.3": {
+          "runs": []
+        },
+        "0.5": {
+          "runs": []
+        },
+        "0.7": {
+          "runs": []
+        }
+      }
+    },
+    "fpgm": {
+      "name": "FPGM",
+      "ratios": {
+        "0.3": {
+          "runs": []
+        },
+        "0.5": {
+          "runs": []
+        },
+        "0.7": {
+          "runs": []
+        }
+      }
+    },
+    "hrank": {
+      "name": "HRank",
+      "ratios": {
+        "0.3": {
+          "runs": []
+        },
+        "0.5": {
+          "runs": []
+        },
+        "0.7": {
+          "runs": []
+        }
+      }
+    }
+  }
+}

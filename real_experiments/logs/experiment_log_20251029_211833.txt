@@ -1,0 +1,3 @@
+2025-10-29 21:18:33,032 - INFO - Validating configuration...
+2025-10-29 21:18:34,480 - INFO - Experiments to run: ['baseline_comparison']
+2025-10-29 21:18:34,480 - INFO - Starting experiment: baseline_comparison
